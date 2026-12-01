@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.realitypending.fabric1211.sodium0613.mixin",
+  "plugin": "dev.realitypending.fabric1211.sodium0613.mixin.AdapterMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "reality_pending.refmap.json",
+  "client": [
+    "SpriteContentsAccess", "AtlasMixin", "ManagerMixin", "ArenaMixin", "BlockMixin", "FluidMixin",
+    "MeshingMixin", "OutputMixin", "SectionMixin", "ShaderLoaderMixin", "ShaderRendererMixin", "RegionMixin", "DrawMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

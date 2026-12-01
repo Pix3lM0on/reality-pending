@@ -1,0 +1,16 @@
+.gradle/
+.gradle-user-home/
+**/build/
+**/run/
+.idea/
+*.iml
+*.log
+/docs/validation/
+.env
+.env.*
+!.env.example
+/.aws/
+*.jks
+*.keystore
+*.p12
+*.pfx

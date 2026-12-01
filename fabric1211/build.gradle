@@ -1,0 +1,53 @@
+plugins { id 'fabric-loom' version '1.10.5' }
+base { archivesName = 'reality-pending' }
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings "net.fabricmc:yarn:${yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    modImplementation "maven.modrinth:AANobbMI:${sodium_version}"
+    implementation project(':core')
+    include project(':core')
+}
+
+loom {
+    mixin { defaultRefmapName = 'reality_pending.refmap.json' }
+    runs {
+        client {
+            runDir 'run'
+            vmArg '-Xmx2G'
+        }
+    }
+}
+
+tasks.named('processResources') {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+
+tasks.register('adapterChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.realitypending.fabric1211.sodium0613.AdapterChecks'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn adapterChecks }
+
+tasks.register('sodiumContracts', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath + configurations.minecraftNatives
+    mainClass = 'dev.realitypending.fabric1211.sodium0613.SodiumContractChecks'
+    enableAssertions = true
+    args layout.buildDirectory.dir('verified-shaders').get().asFile.absolutePath
+}
+tasks.named('check') { dependsOn sodiumContracts }

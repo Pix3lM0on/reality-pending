@@ -1,0 +1,10 @@
+plugins { id 'java-library' }
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+
+tasks.register('coreChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.realitypending.core.CoreChecks'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn coreChecks }

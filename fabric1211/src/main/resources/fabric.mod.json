@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "reality_pending",
+  "version": "${version}",
+  "name": "Reality Pending",
+  "license": "MIT",
+  "description": "Client terrain texture shuffling for the pinned Sodium 0.6.13 backend.",
+  "environment": "client",
+  "mixins": ["reality_pending.mixins.json"],
+  "entrypoints": {
+    "client": ["dev.realitypending.fabric1211.RealityPendingClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
