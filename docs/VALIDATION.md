@@ -47,6 +47,12 @@ Normal dependency resolution and checks:
 ./gradlew --no-daemon :core:coreChecks :fabric1211:build
 ```
 
+JDK-only core checks, with compiler warnings treated as errors:
+
+```sh
+./scripts/test-core.sh
+```
+
 After the named dependency cache is populated, direct checks and optional headless GL regression:
 
 ```sh

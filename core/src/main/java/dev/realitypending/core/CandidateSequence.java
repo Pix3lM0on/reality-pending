@@ -29,7 +29,7 @@ public final class CandidateSequence {
             long next = x - q * y; x = y; y = next;
         }
         long offset = Integer.remainderUnsigned(seed, poolSize);
-        return (int) Math.floorMod((candidate - offset) * Math.floorMod(x, poolSize), poolSize);
+        return Math.floorMod((candidate - offset) * Math.floorMod(x, poolSize), poolSize);
     }
 
     /** Independent fractional attempt offsets prevent neighboring blocks from sharing phase boundaries. */
